@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fretboard Studio — Guitar Chord, Capo & Theory Reference</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       CSS Variables & Base Studio Theme
+       ========================================================================== */
+    :root {
+      --bg-slate: #0F172A;
+      --bg-slate-deep: #090E1A;
+      --bg-card: #1E293B;
+      --bg-card-hover: #263449;
+      --bg-elevated: #334155;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.3);
+      --amber: #F59E0B;
+      --amber-light: #FBBF24;
+      --amber-glow: rgba(245, 158, 11, 0.18);
+      --emerald: #10B981;
+      --emerald-glow: rgba(16, 185, 129, 0.18);
+      --sky: #38BDF8;
+      --rose: #F43F5E;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.875rem;
+      --radius-lg: 1.25rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-slate);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-slate-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* ==========================================================================
+       Sticky Top Navigation Bar
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0F172A;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title span {
+      color: var(--amber);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-link.active {
+      color: #0F172A;
+      background: var(--amber);
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Accidental Toggle Pill */
+    .accidental-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.2rem;
+      cursor: pointer;
+    }
+
+    .acc-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .acc-btn.active {
+      background: var(--amber);
+      color: #0F172A;
+    }
+
+    /* ==========================================================================
+       Main Layout & Hero Header
+       ========================================================================== */
+    .main-wrapper {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 5rem;
+    }
+
+    .hero-banner {
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 55%),
+                  linear-gradient(145deg, #1E293B 0%, #0F172A 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      background: var(--amber-glow);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      color: var(--text-secondary);
+      max-width: 650px;
+      font-size: 0.95rem;
+    }
+
+    .audio-status-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    /* ==========================================================================
+       Section Headers
+       ========================================================================== */
+    .section-block {
+      scroll-margin-top: 84px;
+      margin-bottom: 3.75rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       Section 1: Interactive Open Chords Library
+       ========================================================================== */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-tab {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-tab.active {
+      background: var(--amber-glow);
+      color: var(--amber-light);
+      border-color: var(--amber);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 250px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.55rem 0.95rem 0.55rem 2.3rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--amber);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .chords-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .chord-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .chord-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .chord-card.strumming {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px var(--amber-glow);
+    }
+
+    .chord-card-header {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .chord-symbol {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .chord-full-name {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .chord-type-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .chord-type-badge.major { color: #38BDF8; background: rgba(56, 189, 248, 0.12); }
+    .chord-type-badge.minor { color: #A78BFA; background: rgba(167, 139, 250, 0.12); }
+    .chord-type-badge.dom7  { color: #FBBF24; background: rgba(245, 158, 11, 0.14); }
+
+    .svg-fretboard-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 0.35rem 0 0.65rem;
+    }
+
+    .chord-meta {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.65rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.76rem;
+    }
+
+    .chord-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .chord-meta-row + .chord-meta-row {
+      margin-top: 0.25rem;
+      padding-top: 0.25rem;
+      border-top: 1px dashed rgba(148, 163, 184, 0.12);
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .meta-val {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .strum-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .strum-btn:hover {
+      background: var(--amber);
+      color: #0F172A;
+    }
+
+    .strum-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       Section 2: Exact 8-Fret Capo Transposition Matrix
+       ========================================================================== */
+    .capo-controls-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .reverse-lookup-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .reverse-lookup-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .studio-select {
+      background: var(--bg-slate);
+      color: var(--amber-light);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .studio-select:focus {
+      border-color: var(--amber);
+    }
+
+    .clear-filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .clear-filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .capo-status-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16) 0%, rgba(30, 41, 59, 0.9) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    .capo-status-text strong {
+      color: var(--amber-light);
+      font-family: var(--font-mono);
+    }
+
+    .table-scroll-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.6);
+    }
+
+    .capo-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 780px;
+      font-size: 0.88rem;
+    }
+
+    .capo-table th,
+    .capo-table td {
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .capo-table th:last-child,
+    .capo-table td:last-child {
+      border-right: none;
+    }
+
+    .capo-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Sticky First Column */
+    .capo-table th:first-child,
+    .capo-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background: #172033;
+      text-align: left;
+      padding-left: 1.1rem;
+      font-weight: 700;
+      border-right: 2px solid var(--border-strong);
+      min-width: 130px;
+    }
+
+    .capo-table thead th {
+      background: #131C2E;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .capo-table thead th:not(:first-child):hover {
+      background: #23314A;
+      color: var(--amber-light);
+    }
+
+    .capo-table thead th.col-active {
+      background: var(--amber) !important;
+      color: #0F172A !important;
+    }
+
+    .capo-table td.fret-cell {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .capo-table td.fret-cell:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .capo-table td.col-active {
+      background: rgba(245, 158, 11, 0.14) !important;
+      color: var(--amber-light);
+      font-weight: 700;
+    }
+
+    .capo-table td.key-match {
+      background: rgba(16, 185, 129, 0.22) !important;
+      color: #6EE7B7 !important;
+      box-shadow: inset 0 0 0 2px var(--emerald);
+      font-weight: 800;
+    }
+
+    .shape-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .shape-pill {
+      display: inline-block;
+      min-width: 34px;
+      text-align: center;
+      padding: 0.18rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber-light);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    /* ==========================================================================
+       Section 3: Chord Transitions & Live Capo Progressions Hub
+       ========================================================================== */
+    .hub-subsection-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .transitions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .transition-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .transition-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .transition-pair {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--amber-light);
+    }
+
+    .mechanic-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .mechanic-badge.anchor {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .mechanic-badge.guide {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .mechanic-badge.pivot {
+      background: rgba(245, 158, 11, 0.15);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .transition-tip {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .transition-visual-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    /* Progressions Live Capo Bar */
+    .progression-capo-panel {
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .slider-control-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .capo-range {
+      flex: 1;
+      accent-color: var(--amber);
+      height: 6px;
+      background: var(--bg-slate);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .capo-readout-badge {
+      background: var(--amber);
+      color: #0F172A;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .progressions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .prog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .prog-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .prog-genre {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .prog-numerals {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--amber);
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .prog-chords-display {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .prog-chord-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.4rem;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .prog-chord-box.playing-step {
+      border-color: var(--amber);
+      background: var(--amber-glow);
+      transform: translateY(-2px);
+    }
+
+    .prog-sounding {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .prog-shape-hint {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* ==========================================================================
+       Section 4: Dedicated Diminished 7th (dim7 / °7) Chords Category
+       ========================================================================== */
+    .dim7-hero-card {
+      background: linear-gradient(135deg, #1E293B 0%, #151E31 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dim7-families-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .dim7-family-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .dim7-family-card.highlighted-family {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px var(--amber);
+    }
+
+    .family-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 0.35rem;
+    }
+
+    .family-chords {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .family-notes {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.3rem 0.55rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Movable Dim7 Explorer */
+    .dim7-explorer-controls {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .dim7-shapes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .passing-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .passing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .passing-seq {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .passing-seq .dim-highlight {
+      color: var(--amber-light);
+      background: var(--amber-glow);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    /* ==========================================================================
+       Responsive Tweaks
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .hero-banner {
+        padding: 1.25rem;
+      }
+      .nav-container {
+        padding: 0.65rem 0.9rem;
+      }
+      .chords-grid {
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+        gap: 0.85rem;
+      }
+      .chord-card {
+        padding: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       Sticky Top Navigation Bar
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div class="brand-title">Fretboard<span>Studio</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Section Navigation">
+        <a href="#open-chords" class="nav-link active">Open Chords</a>
+        <a href="#capo-matrix" class="nav-link">8-Fret Capo Matrix</a>
+        <a href="#transitions-hub" class="nav-link">Transitions &amp; Progressions</a>
+        <a href="#diminished-7th" class="nav-link">Diminished 7th</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="accidental-toggle" role="group" aria-label="Accidental Preference">
+          <button type="button" class="acc-btn active" id="btnFlats" title="Display Flats (♭)">♭ Flats</button>
+          <button type="button" class="acc-btn" id="btnSharps" title="Display Sharps (♯)">♯ Sharps</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="main-wrapper">
+
+    <!-- Studio Hero Header -->
+    <section class="hero-banner">
+      <div>
+        <div class="hero-badge">Interactive Guitar Theory &amp; Capo Reference</div>
+        <h1 class="hero-title">Master Open Shapes, Capo Keys &amp; Symmetrical Voicings</h1>
+        <p class="hero-subtitle">
+          Explore crisp vector fretboard diagrams, transpose across 8 capo frets in real time, practice smooth anchor-finger chord switches, and unlock symmetrical diminished 7th passing chords—complete with Web Audio strum previews.
+        </p>
+      </div>
+      <div class="audio-status-pill">
+        <span class="pulse-dot"></span>
+        <span><strong>Web Audio Synth Ready</strong> — Click any <em>Strum</em> button to hear voicings</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         1. Interactive Open Chords Library
+         ====================================================================== -->
+    <section id="open-chords" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Section 01 // Voicing Library</div>
+          <h2 class="section-title">Interactive Open Chords Library</h2>
+          <p class="section-desc">Essential Major, Minor, and Dominant 7th open shapes with fingerings, note spellings, intervals, and audio preview.</p>
+        </div>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Chord Category Filter">
+          <button type="button" class="filter-tab active" data-category="all">All Chords (14)</button>
+          <button type="button" class="filter-tab" data-category="major">Major (5)</button>
+          <button type="button" class="filter-tab" data-category="minor">Minor (3)</button>
+          <button type="button" class="filter-tab" data-category="dom7">Dominant 7th (6)</button>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="chordSearchInput" class="search-input" placeholder="Search chord or note (e.g., G7, F#, Am)..." />
+        </div>
+      </div>
+
+      <div id="openChordsGrid" class="chords-grid"></div>
+    </section>
+
+    <!-- ======================================================================
+         2. Exact 8-Fret Capo Transposition Table
+         ====================================================================== -->
+    <section id="capo-matrix" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Section 02 // Pitch &amp; Shape Matrix</div>
+          <h2 class="section-title">Exact 8-Fret Capo Transposition Matrix</h2>
+          <p class="section-desc">Click any Capo Fret column header (0–8) or cell to inspect sounding pitches, or use the reverse-lookup to find shapes for a target concert key.</p>
+        </div>
+      </div>
+
+      <div class="capo-controls-bar">
+        <div class="reverse-lookup-group">
+          <label for="targetKeySelect" class="reverse-lookup-label">I want to play in key of:</label>
+          <select id="targetKeySelect" class="studio-select">
+            <option value="">-- Select Target Key --</option>
+          </select>
+          <button type="button" id="clearKeyFilterBtn" class="clear-filter-btn">Clear Highlight</button>
+        </div>
+
+        <div style="font-size: 0.8rem; color: var(--text-secondary);">
+          Tip: Toggle <strong>♭ Flats / ♯ Sharps</strong> in the top bar to switch enharmonic spellings.
+        </div>
+      </div>
+
+      <div class="capo-status-banner" id="capoStatusBanner">
+        <div class="capo-status-text" id="capoStatusText">
+          <strong>Open Position (Fret 0):</strong> Playing any open chord shape sounds at its standard concert pitch. Click a fret column header (1–8) to transpose.
+        </div>
+        <span class="mono" style="font-size: 0.78rem; color: var(--amber);">+1 Semitone per Fret</span>
+      </div>
+
+      <div class="table-scroll-wrapper">
+        <table class="capo-table" id="capoTable">
+          <thead>
+            <tr id="capoTableHeadRow">
+              <th>Open Shape</th>
+              <!-- Columns 0 to 8 generated dynamically -->
+            </tr>
+          </thead>
+          <tbody id="capoTableBody">
+            <!-- Rows generated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. Chord Transitions & Progressions Hub
+         ====================================================================== -->
+    <section id="transitions-hub" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Section 03 // Ergonomics &amp; Harmony</div>
+          <h2 class="section-title">Chord Transitions &amp; Progressions Hub</h2>
+          <p class="section-desc">Build muscle memory with anchor/guide finger mechanics and transpose classic progressions across 8 capo positions.</p>
+        </div>
+      </div>
+
+      <!-- Subsection 3A: Common Chord Transitions -->
+      <h3 class="hub-subsection-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2">
+          <polyline points="17 1 21 5 17 9"></polyline>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+          <polyline points="7 23 3 19 7 15"></polyline>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+        </svg>
+        Common Chord Transitions (Pivot, Anchor &amp; Guide Finger Guide)
+      </h3>
+      <div id="transitionsGrid" class="transitions-grid"></div>
+
+      <!-- Subsection 3B: Essential Chord Progressions with Live Capo Slider -->
+      <h3 class="hub-subsection-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="9" y1="21" x2="9" y2="9"></line>
+        </svg>
+        Essential Chord Progressions (With Live Capo Transpose)
+      </h3>
+
+      <div class="progression-capo-panel">
+        <div class="slider-control-wrap">
+          <label for="progCapoSlider" style="font-weight: 700; font-size: 0.9rem; white-space: nowrap;">Live Capo Position:</label>
+          <input type="range" id="progCapoSlider" class="capo-range" min="0" max="8" value="0" />
+          <span id="progCapoReadout" class="capo-readout-badge">Capo: Open (0)</span>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--text-secondary);">
+          Slide from <strong>0 to 8</strong> to see real-time sounding chords while keeping familiar finger shapes.
+        </div>
+      </div>
+
+      <div id="progressionsGrid" class="progressions-grid"></div>
+    </section>
+
+    <!-- ======================================================================
+         4. Dedicated Diminished 7th (dim7 / °7) Chords Category
+         ====================================================================== -->
+    <section id="diminished-7th" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Section 04 // Symmetrical Harmony</div>
+          <h2 class="section-title">Diminished 7th (<span class="mono" style="color: var(--amber);">dim7 / °7</span>) Chords</h2>
+          <p class="section-desc">Formula: <span class="mono" style="color: var(--amber-light);">1 – ♭3 – ♭5 – 𝄫7 (6)</span> &bull; Stacks minor thirds (3 frets apart) to create 3 symmetrical chord families.</p>
+        </div>
+      </div>
+
+      <!-- Symmetrical Theory Visualizer -->
+      <div class="dim7-hero-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div>
+            <h3 style="font-size: 1.08rem; font-weight: 700;">The 3 Unique Symmetrical Diminished 7th Families</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.2rem;">
+              Because a dim7 chord divides the 12-tone octave into four equal minor-third intervals (3 frets each), sliding <em>any</em> dim7 grip up or down by <strong>3 frets</strong> produces the exact same four notes—just inverted!
+            </p>
+          </div>
+          <span class="mono" style="font-size: 0.78rem; background: var(--amber-glow); color: var(--amber-light); padding: 0.35rem 0.75rem; border-radius: 999px; border: 1px solid rgba(245,158,11,0.35);">
+            +3 Frets = Same Chord Notes
+          </span>
+        </div>
+
+        <div class="dim7-families-grid" id="dim7FamiliesGrid">
+          <div class="dim7-family-card" data-family="0">
+            <div class="family-title">Family 1 (C / E♭ / F♯ / A)</div>
+            <div class="family-chords">C°7 = E♭°7 = F♯°7 = A°7</div>
+            <div class="family-notes">Notes: C – E♭ – G♭ – A</div>
+          </div>
+          <div class="dim7-family-card" data-family="1">
+            <div class="family-title">Family 2 (C♯ / E / G / B♭)</div>
+            <div class="family-chords">C♯°7 = E°7 = G°7 = B♭°7</div>
+            <div class="family-notes">Notes: C♯ – E – G – B♭</div>
+          </div>
+          <div class="dim7-family-card" data-family="2">
+            <div class="family-title">Family 3 (D / F / A♭ / B)</div>
+            <div class="family-chords">D°7 = F°7 = A♭°7 = B°7</div>
+            <div class="family-notes">Notes: D – F – A♭ – B</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Movable Dim7 Shapes Explorer -->
+      <div class="dim7-explorer-controls">
+        <div class="slider-control-wrap">
+          <label for="dim7FretSlider" style="font-weight: 700; font-size: 0.9rem; white-space: nowrap;">Move Root Fret Position:</label>
+          <input type="range" id="dim7FretSlider" class="capo-range" min="1" max="12" value="3" />
+          <span id="dim7FretReadout" class="capo-readout-badge">Root Fret: 3</span>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--text-secondary);">
+          Slide from <strong>Fret 1 to 12</strong> to update all 3 movable 4-string voicings below.
+        </div>
+      </div>
+
+      <div id="dim7ShapesGrid" class="dim7-shapes-grid"></div>
+
+      <!-- Passing Chord Usage Guide -->
+      <h3 class="hub-subsection-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2">
+          <path d="M5 12h14"></path>
+          <path d="M12 5l7 7-7 7"></path>
+        </svg>
+        Chromatic Passing Chord Usage Guide (Half-Step Resolution)
+      </h3>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        Diminished 7th chords act as dramatic harmonic bridges. Place a <strong>♯IV°7</strong> or <strong>♯I°7</strong> chord one fret below your target chord to create smooth chromatic bass motion:
+      </p>
+      <div id="passingGuideGrid" class="passing-guide-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       Application Logic (Vanilla ES6+ JavaScript)
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. Music Theory Constants & Enharmonic Helpers
+         ---------------------------------------------------------------------- */
+      const NOTES_SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+      const NOTES_FLAT  = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+
+      // Standard guitar open string MIDI note numbers: E2 (40), A2 (45), D3 (50), G3 (55), B3 (59), E4 (64)
+      const OPEN_STRING_MIDI = [40, 45, 50, 55, 59, 64];
+
+      // Global UI state
+      const state = {
+        useFlats: true,
+        activeCategory: 'all',
+        searchQuery: '',
+        selectedCapoCol: 0,
+        targetKeyPitch: null, // 0..11 or null
+        progCapoFret: 0,
+        dim7RootFret: 3
+      };
+
+      function getNoteName(pitchClass, forceFlats = state.useFlats) {
+        const idx = ((pitchClass % 12) + 12) % 12;
+        return forceFlats ? NOTES_FLAT[idx] : NOTES_SHARP[idx];
+      }
+
+      /* ----------------------------------------------------------------------
+         2. Web Audio API Guitar Strum Synthesizer
+         ---------------------------------------------------------------------- */
+      let audioCtx = null;
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      /**
+       * Plucks a single string using warm dual-oscillator synthesis + lowpass envelope
+       */
+      function playPluckedNote(freq, startTime, duration = 1.65, gainPeak = 0.14) {
+        if (!audioCtx) return;
+
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gainNode = audioCtx.createGain();
+
+        osc1.type = 'triangle';
+        osc2.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(freq, startTime);
+        osc2.frequency.setValueAtTime(freq * 1.0015, startTime); // subtle chorus warmth
+
+        // Acoustic string brightness decay filter
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2400, startTime);
+        filter.frequency.exponentialRampToValueAtTime(420, startTime + duration * 0.85);
+        filter.Q.value = 1.2;
+
+        // Pluck amplitude envelope
+        gainNode.gain.setValueAtTime(0.0001, startTime);
+        gainNode.gain.linearRampToValueAtTime(gainPeak, startTime + 0.015);
+        gainNode.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+        // Mix sawtooth slightly quieter than triangle
+        const sawGain = audioCtx.createGain();
+        sawGain.gain.value = 0.28;
+
+        osc1.connect(filter);
+        osc2.connect(sawGain);
+        sawGain.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        osc1.stop(startTime + duration + 0.05);
+        osc2.stop(startTime + duration + 0.05);
+      }
+
+      /**
+       * Strums an array of 6 fret positions (null/'x' for muted, 0+ for fret) with capo offset
+       */
+      function strumFrets(fretsArray, capoOffset = 0, duration = 1.7) {
+        try {
+          ensureAudioContext();
+          const now = audioCtx.currentTime + 0.02;
+          let strumDelay = 0;
+
+          fretsArray.forEach((fret, stringIdx) => {
+            if (fret === null || fret === 'x' || fret === undefined) return;
+            const midi = OPEN_STRING_MIDI[stringIdx] + fret + capoOffset;
+            const freq = midiToFreq(midi);
+            playPluckedNote(freq, now + strumDelay, duration, 0.13);
+            strumDelay += 0.042; // realistic downstroke stagger (42ms per string)
+          });
+        } catch (err) {
+          console.warn('Web Audio playback unavailable:', err);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         3. Dynamic SVG Fretboard Renderer
+         ---------------------------------------------------------------------- */
+      /**
+       * Generates an inline SVG string for a 6-string, 4-fret chord diagram
+       * @param {Object} opts
+       * @param {Array}  opts.frets   - 6 items [E, A, D, G, B, e]: -1 = mute, 0 = open, >0 = fret
+       * @param {Array}  opts.fingers - 6 items [E..e]: 0 = none, 1..4 = finger number
+       * @param {number} opts.baseFret - Starting fret number (1 = nut shown)
+       */
+      function renderChordSVG({ frets, fingers, baseFret = 1 }) {
+        const width = 168;
+        const height = 162;
+        const leftPad = 30;
+        const topPad = 26;
+        const stringSpacing = 22;
+        const fretSpacing = 26;
+        const numStrings = 6;
+        const numFrets = 4;
+        const boardWidth = stringSpacing * (numStrings - 1);
+        const boardHeight = fretSpacing * numFrets;
+
+        let svg = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guitar chord diagram">`;
+
+        // Fretboard wood/slate backdrop
+        svg += `<rect x="${leftPad}" y="${topPad}" width="${boardWidth}" height="${boardHeight}" rx="3" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>`;
+
+        // Top Nut or Base Fret Indicator
+        if (baseFret === 1) {
+          svg += `<line x1="${leftPad - 1}" y1="${topPad}" x2="${leftPad + boardWidth + 1}" y2="${topPad}" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>`;
+        } else {
+          svg += `<text x="${leftPad - 8}" y="${topPad + fretSpacing * 0.68}" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="end">${baseFret}fr</text>`;
+        }
+
+        // Horizontal Fret Wires (1..4)
+        for (let f = 1; f <= numFrets; f++) {
+          const y = topPad + f * fretSpacing;
+          svg += `<line x1="${leftPad}" y1="${y}" x2="${leftPad + boardWidth}" y2="${y}" stroke="#475569" stroke-width="1.4"/>`;
+        }
+
+        // Vertical Strings (6th low E on left -> 1st high e on right)
+        const stringNames = ['E', 'A', 'D', 'G', 'B', 'e'];
+        for (let s = 0; s < numStrings; s++) {
+          const x = leftPad + s * stringSpacing;
+          const strokeW = 1.9 - s * 0.16;
+          svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${topPad + boardHeight}" stroke="#94A3B8" stroke-width="${strokeW.toFixed(2)}"/>`;
+          // Bottom string labels
+          svg += `<text x="${x}" y="${topPad + boardHeight + 16}" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" text-anchor="middle">${stringNames[s]}</text>`;
+        }
+
+        // Open (O), Muted (X), and Finger Dots
+        for (let s = 0; s < numStrings; s++) {
+          const x = leftPad + s * stringSpacing;
+          const fret = frets[s];
+          const finger = fingers ? fingers[s] : 0;
+
+          if (fret === -1 || fret === null) {
+            // Muted string X
+            const yTop = topPad - 10;
+            svg += `<path d="M${x - 4} ${yTop - 4} L${x + 4} ${yTop + 4} M${x + 4} ${yTop - 4} L${x - 4} ${yTop + 4}" stroke="#F43F5E" stroke-width="1.8" stroke-linecap="round"/>`;
+          } else if (fret === 0) {
+            // Open string O
+            const yTop = topPad - 10;
+            svg += `<circle cx="${x}" cy="${yTop}" r="4.3" fill="none" stroke="#10B981" stroke-width="1.8"/>`;
+          } else {
+            // Fretted note relative to baseFret
+            const relFret = fret - baseFret + 1;
+            if (relFret >= 1 && relFret <= numFrets) {
+              const cy = topPad + (relFret - 0.5) * fretSpacing;
+              svg += `<circle cx="${x}" cy="${cy}" r="8.5" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5"/>`;
+              if (finger > 0) {
+                svg += `<text x="${x}" y="${cy + 3.6}" fill="#0F172A" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">${finger}</text>`;
+              }
+            }
+          }
+        }
+
+        svg += `</svg>`;
+        return svg;
+      }
+
+      /* ----------------------------------------------------------------------
+         4. Data: 14 Essential Open Chords
+         ---------------------------------------------------------------------- */
+      const OPEN_CHORDS_DATA = [
+        // Major
+        {
+          id: 'C', symbol: 'C', name: 'C Major', category: 'major',
+          frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0],
+          notes: 'C – E – G', intervals: '1 - 3 - 5'
+        },
+        {
+          id: 'G', symbol: 'G', name: 'G Major', category: 'major',
+          frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3],
+          notes: 'G – B – D', intervals: '1 - 3 - 5'
+        },
+        {
+          id: 'D', symbol: 'D', name: 'D Major', category: 'major',
+          frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2],
+          notes: 'D – F♯ – A', intervals: '1 - 3 - 5'
+        },
+        {
+          id: 'A', symbol: 'A', name: 'A Major', category: 'major',
+          frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0],
+          notes: 'A – C♯ – E', intervals: '1 - 3 - 5'
+        },
+        {
+          id: 'E', symbol: 'E', name: 'E Major', category: 'major',
+          frets: [0, 2, 2, 1, 0, 0], fingers: [0, 2, 3, 1, 0, 0],
+          notes: 'E – G♯ – B', intervals: '1 - 3 - 5'
+        },
+        // Minor
+        {
+          id: 'Am', symbol: 'Am', name: 'A Minor', category: 'minor',
+          frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0],
+          notes: 'A – C – E', intervals: '1 - ♭3 - 5'
+        },
+        {
+          id: 'Em', symbol: 'Em', name: 'E Minor', category: 'minor',
+          frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0],
+          notes: 'E – G – B', intervals: '1 - ♭3 - 5'
+        },
+        {
+          id: 'Dm', symbol: 'Dm', name: 'D Minor', category: 'minor',
+          frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1],
+          notes: 'D – F – A', intervals: '1 - ♭3 - 5'
+        },
+        // Dominant 7th
+        {
+          id: 'C7', symbol: 'C7', name: 'C Dominant 7th', category: 'dom7',
+          frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0],
+          notes: 'C – E – G – B♭', intervals: '1 - 3 - 5 - ♭7'
+        },
+        {
+          id: 'G7', symbol: 'G7', name: 'G Dominant 7th', category: 'dom7',
+          frets: [3, 2, 0, 0, 0, 1], fingers: [3, 2, 0, 0, 0, 1],
+          notes: 'G – B – D – F', intervals: '1 - 3 - 5 - ♭7'
+        },
+        {
+          id: 'D7', symbol: 'D7', name: 'D Dominant 7th', category: 'dom7',
+          frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3],
+          notes: 'D – F♯ – A – C', intervals: '1 - 3 - 5 - ♭7'
+        },
+        {
+          id: 'A7', symbol: 'A7', name: 'A Dominant 7th', category: 'dom7',
+          frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 2, 0, 3, 0],
+          notes: 'A – C♯ – E – G', intervals: '1 - 3 - 5 - ♭7'
+        },
+        {
+          id: 'E7', symbol: 'E7', name: 'E Dominant 7th', category: 'dom7',
+          frets: [0, 2, 0, 1, 0, 0], fingers: [0, 2, 0, 1, 0, 0],
+          notes: 'E – G♯ – B – D', intervals: '1 - 3 - 5 - ♭7'
+        },
+        {
+          id: 'B7', symbol: 'B7', name: 'B Dominant 7th', category: 'dom7',
+          frets: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4],
+          notes: 'B – D♯ – F♯ – A', intervals: '1 - 3 - 5 - ♭7'
+        }
+      ];
+
+      function renderOpenChordsLibrary() {
+        const grid = document.getElementById('openChordsGrid');
+        const q = state.searchQuery.trim().toLowerCase();
+
+        const filtered = OPEN_CHORDS_DATA.filter(chord => {
+          const matchesCategory = state.activeCategory === 'all' || chord.category === state.activeCategory;
+          const matchesQuery = !q ||
+            chord.symbol.toLowerCase().includes(q) ||
+            chord.name.toLowerCase().includes(q) ||
+            chord.notes.toLowerCase().replace(/♯/g, '#').replace(/♭/g, 'b').includes(q.replace(/♯/g, '#').replace(/♭/g, 'b'));
+          return matchesCategory && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; background: var(--bg-card); border-radius: var(--radius-md); color: var(--text-secondary);">No open chords matched "<strong>${escapeHTML(state.searchQuery)}</strong>". Try clearing your search filter.</div>`;
+          return;
+        }
+
+        const catLabels = { major: 'Major', minor: 'Minor', dom7: 'Dom 7th' };
+
+        grid.innerHTML = filtered.map(chord => `
+          <article class="chord-card" data-chord-id="${chord.id}">
+            <div class="chord-card-header">
+              <div>
+                <div class="chord-symbol">${chord.symbol}</div>
+                <div class="chord-full-name">${chord.name}</div>
+              </div>
+              <span class="chord-type-badge ${chord.category}">${catLabels[chord.category]}</span>
+            </div>
+            <div class="svg-fretboard-wrap">
+              ${renderChordSVG({ frets: chord.frets, fingers: chord.fingers, baseFret: 1 })}
+            </div>
+            <div class="chord-meta">
+              <div class="chord-meta-row">
+                <span class="meta-label">Notes</span>
+                <span class="meta-val">${chord.notes}</span>
+              </div>
+              <div class="chord-meta-row">
+                <span class="meta-label">Formula</span>
+                <span class="meta-val">${chord.intervals}</span>
+              </div>
+            </div>
+            <button type="button" class="strum-btn" data-strum-id="${chord.id}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Strum ${chord.symbol}
+            </button>
+          </article>
+        `).join('');
+
+        // Bind strum buttons
+        grid.querySelectorAll('[data-strum-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-strum-id');
+            const chord = OPEN_CHORDS_DATA.find(c => c.id === id);
+            if (!chord) return;
+            const playableFrets = chord.frets.map(f => (f < 0 ? null : f));
+            strumFrets(playableFrets, 0);
+
+            const card = btn.closest('.chord-card');
+            card.classList.add('strumming');
+            setTimeout(() => card.classList.remove('strumming'), 450);
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         5. Exact 8-Fret Capo Transposition Matrix
+         ---------------------------------------------------------------------- */
+      const CAPO_SHAPES = [
+        { shape: 'C',  rootPitch: 0, quality: '',  frets: [-1, 3, 2, 0, 1, 0] },
+        { shape: 'G',  rootPitch: 7, quality: '',  frets: [3, 2, 0, 0, 0, 3] },
+        { shape: 'D',  rootPitch: 2, quality: '',  frets: [-1, -1, 0, 2, 3, 2] },
+        { shape: 'A',  rootPitch: 9, quality: '',  frets: [-1, 0, 2, 2, 2, 0] },
+        { shape: 'E',  rootPitch: 4, quality: '',  frets: [0, 2, 2, 1, 0, 0] },
+        { shape: 'Am', rootPitch: 9, quality: 'm', frets: [-1, 0, 2, 2, 1, 0] },
+        { shape: 'Em', rootPitch: 4, quality: 'm', frets: [0, 2, 2, 0, 0, 0] },
+        { shape: 'Dm', rootPitch: 2, quality: 'm', frets: [-1, -1, 0, 2, 3, 1] }
+      ];
+
+      function populateTargetKeyDropdown() {
+        const select = document.getElementById('targetKeySelect');
+        const currentVal = select.value;
+        let optionsHtml = `<option value="">-- All Concert Keys --</option>`;
+
+        for (let p = 0; p < 12; p++) {
+          const noteLabel = getNoteName(p, state.useFlats);
+          const altLabel = NOTES_SHARP[p] !== NOTES_FLAT[p] ? ` (${NOTES_SHARP[p]} / ${NOTES_FLAT[p]})` : '';
+          optionsHtml += `<option value="${p}">${noteLabel}${altLabel}</option>`;
+        }
+        select.innerHTML = optionsHtml;
+        select.value = currentVal;
+      }
+
+      function updateCapoBanner(fret, specificShape = null) {
+        const bannerText = document.getElementById('capoStatusText');
+        if (specificShape) {
+          const shapeObj = CAPO_SHAPES.find(s => s.shape === specificShape);
+          const soundingPitch = (shapeObj.rootPitch + fret) % 12;
+          const soundingChord = getNoteName(soundingPitch) + shapeObj.quality;
+          const fretLabel = fret === 0 ? 'Open (No Capo)' : `Capo on Fret ${fret}`;
+          bannerText.innerHTML = `<strong>${fretLabel}:</strong> Playing <strong>${shapeObj.shape}</strong> shape sounds as <strong>${soundingChord}</strong>`;
+          return;
+        }
+
+        if (fret === 0) {
+          bannerText.innerHTML = `<strong>Open Position (Fret 0):</strong> Playing any open chord shape sounds at its standard concert pitch. Click a fret column header (1–8) to transpose.`;
+        } else {
+          const gSounding = getNoteName((7 + fret) % 12);
+          const cSounding = getNoteName((0 + fret) % 12);
+          bannerText.innerHTML = `<strong>Capo on Fret ${fret}:</strong> Playing <strong>G</strong> shape sounds as <strong>${gSounding}</strong> &bull; Playing <strong>C</strong> shape sounds as <strong>${cSounding}</strong>`;
+        }
+      }
+
+      function renderCapoMatrix() {
+        const headRow = document.getElementById('capoTableHeadRow');
+        const tbody = document.getElementById('capoTableBody');
+
+        // Build header columns (Open 0 + Frets 1..8)
+        let headHtml = `<th>Open Shape</th>`;
+        for (let fret = 0; fret <= 8; fret++) {
+          const isActive = state.selectedCapoCol === fret ? 'col-active' : '';
+          const label = fret === 0 ? 'Open (0)' : `Fret ${fret}`;
+          headHtml += `<th class="${isActive}" data-capo-col="${fret}" title="Click to highlight Capo Fret ${fret}">${label}</th>`;
+        }
+        headRow.innerHTML = headHtml;
+
+        // Build body rows
+        tbody.innerHTML = CAPO_SHAPES.map(row => {
+          let cellsHtml = `<td><span class="shape-tag"><span class="shape-pill">${row.shape}</span><span style="font-size:0.75rem; color:var(--text-secondary);">shape</span></span></td>`;
+
+          for (let fret = 0; fret <= 8; fret++) {
+            const pitch = (row.rootPitch + fret) % 12;
+            const chordLabel = getNoteName(pitch) + row.quality;
+            const colClass = state.selectedCapoCol === fret ? 'col-active' : '';
+            const matchClass = (state.targetKeyPitch !== null && state.targetKeyPitch === pitch) ? 'key-match' : '';
+            cellsHtml += `<td class="fret-cell ${colClass} ${matchClass}" data-fret="${fret}" data-shape="${row.shape}" title="Click to preview ${chordLabel}">${chordLabel}</td>`;
+          }
+
+          return `<tr>${cellsHtml}</tr>`;
+        }).join('');
+
+        // Column header click events
+        headRow.querySelectorAll('th[data-capo-col]').forEach(th => {
+          th.addEventListener('click', () => {
+            const fret = parseInt(th.getAttribute('data-capo-col'), 10);
+            state.selectedCapoCol = fret;
+            renderCapoMatrix();
+            updateCapoBanner(fret);
+          });
+        });
+
+        // Individual cell click events (updates banner, highlights column & strums transposed chord!)
+        tbody.querySelectorAll('td.fret-cell').forEach(td => {
+          td.addEventListener('click', () => {
+            const fret = parseInt(td.getAttribute('data-fret'), 10);
+            const shape = td.getAttribute('data-shape');
+            state.selectedCapoCol = fret;
+            renderCapoMatrix();
+            updateCapoBanner(fret, shape);
+
+            const shapeObj = CAPO_SHAPES.find(s => s.shape === shape);
+            if (shapeObj) {
+              const playable = shapeObj.frets.map(f => (f < 0 ? null : f));
+              strumFrets(playable, fret, 1.45);
+            }
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         6. Chord Transitions & Live Capo Progressions Hub
+         ---------------------------------------------------------------------- */
+      const TRANSITIONS_DATA = [
+        {
+          pair: 'C → G',
+          badgeType: 'guide',
+          badgeText: 'Guide + Parallel Shift',
+          visual: 'Ring (3) & Middle (2) jump 5th/4th → 6th/5th strings',
+          tip: 'Keep your Ring (3rd) and Middle (2nd) fingers moving together as a single unit from strings A & D up one string each to E & A, while Pinky (4) or Ring drops onto high e (3rd fret).'
+        },
+        {
+          pair: 'G → D',
+          badgeType: 'pivot',
+          badgeText: 'B-String Pivot',
+          visual: '3rd/4th finger anchors on B string (Fret 3)',
+          tip: 'If playing 4-finger G (with Ring on 3rd fret of B string), keep your Ring finger planted on B-3 as an immovable anchor while Index and Middle form the D triangle.'
+        },
+        {
+          pair: 'Am → C',
+          badgeType: 'anchor',
+          badgeText: 'Double Anchor',
+          visual: 'Index (B-1) & Middle (D-2) stay glued down',
+          tip: 'Two fingers never leave the fretboard! Keep Index on B-1 and Middle on D-2 locked in place; simply lift your Ring finger from G-2 and reach to A-3.'
+        },
+        {
+          pair: 'D → A',
+          badgeType: 'guide',
+          badgeText: 'Index Guide Finger',
+          visual: 'Index (1) slides on G string: Fret 2 → Fret 2',
+          tip: 'Keep your Index finger touching the G string (2nd fret) as a physical pivot/anchor, tucking it slightly toward the nut so Middle and Ring fit cleanly onto D-2 and B-2.'
+        },
+        {
+          pair: 'E → Am',
+          badgeType: 'anchor',
+          badgeText: 'Exact Shape Shift',
+          visual: 'Entire 3-finger E shape shifts down 1 string',
+          tip: 'E Major and A Minor use the exact same finger geometry. Lift all three fingers slightly as a frozen block and drop them down one string toward the floor.'
+        },
+        {
+          pair: 'G → Em → C → D',
+          badgeType: 'anchor',
+          badgeText: 'Classic Chain Flow',
+          visual: 'Index (A-2) anchors G → Em; Index (B-1) anchors C',
+          tip: 'From G to Em, keep your Index finger anchored on A-2. From Em to C, pivot on your Middle finger (D-2) while Index drops to B-1 and Ring reaches to A-3.'
+        }
+      ];
+
+      function renderTransitions() {
+        const grid = document.getElementById('transitionsGrid');
+        grid.innerHTML = TRANSITIONS_DATA.map(item => `
+          <article class="transition-card">
+            <div class="transition-header">
+              <span class="transition-pair">${item.pair}</span>
+              <span class="mechanic-badge ${item.badgeType}">${item.badgeText}</span>
+            </div>
+            <div class="transition-visual-strip">
+              <span style="color: var(--amber-light);">Focus:</span>
+              <span style="color: var(--text-primary); text-align: right;">${item.visual}</span>
+            </div>
+            <p class="transition-tip">${item.tip}</p>
+          </article>
+        `).join('');
+      }
+
+      const PROGRESSIONS_DATA = [
+        {
+          id: 'pop-rock',
+          genre: 'Pop / Rock Anthem',
+          numerals: 'I – V – vi – IV',
+          steps: [
+            { shape: 'G',  root: 7, suffix: '',  frets: [3, 2, 0, 0, 0, 3] },
+            { shape: 'D',  root: 2, suffix: '',  frets: [-1, -1, 0, 2, 3, 2] },
+            { shape: 'Em', root: 4, suffix: 'm', frets: [0, 2, 2, 0, 0, 0] },
+            { shape: 'C',  root: 0, suffix: '',  frets: [-1, 3, 2, 0, 1, 0] }
+          ]
+        },
+        {
+          id: 'folk-country',
+          genre: 'Folk / Country Standard',
+          numerals: 'I – IV – V – I',
+          steps: [
+            { shape: 'C', root: 0, suffix: '', frets: [-1, 3, 2, 0, 1, 0] },
+            { shape: 'F', root: 5, suffix: '', frets: [-1, -1, 3, 2, 1, 1] },
+            { shape: 'G', root: 7, suffix: '', frets: [3, 2, 0, 0, 0, 3] },
+            { shape: 'C', root: 0, suffix: '', frets: [-1, 3, 2, 0, 1, 0] }
+          ]
+        },
+        {
+          id: 'doowop-50s',
+          genre: '50s / Doo-Wop Ballad',
+          numerals: 'I – vi – IV – V',
+          steps: [
+            { shape: 'C',  root: 0, suffix: '',  frets: [-1, 3, 2, 0, 1, 0] },
+            { shape: 'Am', root: 9, suffix: 'm', frets: [-1, 0, 2, 2, 1, 0] },
+            { shape: 'F',  root: 5, suffix: '',  frets: [-1, -1, 3, 2, 1, 1] },
+            { shape: 'G',  root: 7, suffix: '',  frets: [3, 2, 0, 0, 0, 3] }
+          ]
+        },
+        {
+          id: 'minor-anthem',
+          genre: 'Minor Anthem / Cinematic',
+          numerals: 'vi – IV – I – V',
+          steps: [
+            { shape: 'Am', root: 9, suffix: 'm', frets: [-1, 0, 2, 2, 1, 0] },
+            { shape: 'F',  root: 5, suffix: '',  frets: [-1, -1, 3, 2, 1, 1] },
+            { shape: 'C',  root: 0, suffix: '',  frets: [-1, 3, 2, 0, 1, 0] },
+            { shape: 'G',  root: 7, suffix: '',  frets: [3, 2, 0, 0, 0, 3] }
+          ]
+        },
+        {
+          id: 'jazz-turnaround',
+          genre: 'Jazz / Blues Turnaround',
+          numerals: 'ii7 – V7 – Imaj7',
+          steps: [
+            { shape: 'Dm7',   root: 2, suffix: 'm7',   frets: [-1, -1, 0, 2, 1, 1] },
+            { shape: 'G7',    root: 7, suffix: '7',    frets: [3, 2, 0, 0, 0, 1] },
+            { shape: 'Cmaj7', root: 0, suffix: 'maj7', frets: [-1, 3, 2, 0, 0, 0] }
+          ]
+        }
+      ];
+
+      let activeProgTimer = null;
+
+      function renderProgressions() {
+        const grid = document.getElementById('progressionsGrid');
+        const capo = state.progCapoFret;
+
+        grid.innerHTML = PROGRESSIONS_DATA.map(prog => {
+          const boxesHtml = prog.steps.map((step, idx) => {
+            const soundingRoot = getNoteName(step.root + capo);
+            const soundingName = soundingRoot + step.suffix;
+            return `
+              <div class="prog-chord-box" data-prog-step="${prog.id}-${idx}">
+                <div class="prog-sounding">${soundingName}</div>
+                <div class="prog-shape-hint">${capo === 0 ? 'Open' : `${step.shape} shape`}</div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="prog-card" data-prog-id="${prog.id}">
+              <div class="prog-top">
+                <div>
+                  <div class="prog-genre">${prog.genre}</div>
+                  <div class="prog-numerals">${prog.numerals}</div>
+                </div>
+                <span class="mono" style="font-size: 0.72rem; color: var(--text-secondary); background: rgba(255,255,255,0.05); padding: 0.25rem 0.55rem; border-radius: 6px;">
+                  Key of ${getNoteName(prog.steps[0].root + capo)}${prog.steps[0].suffix === 'm' ? 'm' : ''}
+                </span>
+              </div>
+              <div class="prog-chords-display">
+                ${boxesHtml}
+              </div>
+              <button type="button" class="strum-btn" data-play-prog="${prog.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Play Progression
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        // Attach progression playback handlers
+        grid.querySelectorAll('[data-play-prog]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const progId = btn.getAttribute('data-play-prog');
+            const prog = PROGRESSIONS_DATA.find(p => p.id === progId);
+            if (!prog) return;
+
+            if (activeProgTimer) {
+              clearInterval(activeProgTimer);
+              document.querySelectorAll('.prog-chord-box').forEach(el => el.classList.remove('playing-step'));
+            }
+
+            let stepIdx = 0;
+            const playStep = () => {
+              document.querySelectorAll('.prog-chord-box').forEach(el => el.classList.remove('playing-step'));
+              if (stepIdx >= prog.steps.length) {
+                clearInterval(activeProgTimer);
+                activeProgTimer = null;
+                return;
+              }
+              const step = prog.steps[stepIdx];
+              const box = document.querySelector(`[data-prog-step="${prog.id}-${stepIdx}"]`);
+              if (box) box.classList.add('playing-step');
+
+              const playable = step.frets.map(f => (f < 0 ? null : f));
+              strumFrets(playable, state.progCapoFret, 1.1);
+              stepIdx++;
+            };
+
+            playStep();
+            activeProgTimer = setInterval(playStep, 780);
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         7. Dedicated Diminished 7th (dim7 / °7) Movable Voicings & Passing Guide
+         ---------------------------------------------------------------------- */
+      const DIM7_SHAPES = [
+        {
+          id: 'dim7-6th',
+          title: '6th-String Root Shape',
+          subtitle: '4-String Interior Grip (Strings 6-4-3-2)',
+          rootStringIdx: 0, // Low E
+          // Relative offsets from rootFret: [E, A, D, G, B, e]
+          offsets: [0, null, -1, 0, -1, null],
+          fingers: [2, 0, 1, 3, 1, 0]
+        },
+        {
+          id: 'dim7-5th',
+          title: '5th-String Root Shape',
+          subtitle: '4-String Standard Grip (Strings 5-4-3-2)',
+          rootStringIdx: 1, // A string
+          offsets: [null, 0, 1, -1, 1, null],
+          fingers: [0, 2, 3, 1, 4, 0]
+        },
+        {
+          id: 'dim7-4th',
+          title: '4th-String Root Shape',
+          subtitle: 'Top 4-String Grip (Strings 4-3-2-1)',
+          rootStringIdx: 2, // D string
+          offsets: [null, null, 0, 1, 0, 1],
+          fingers: [0, 0, 1, 3, 2, 4]
+        }
+      ];
+
+      // Open string pitch classes: E=4, A=9, D=2, G=7, B=11, e=4
+      const OPEN_PITCH_CLASSES = [4, 9, 2, 7, 11, 4];
+
+      function renderDim7Explorer() {
+        const grid = document.getElementById('dim7ShapesGrid');
+        const rootFret = state.dim7RootFret;
+
+        grid.innerHTML = DIM7_SHAPES.map(shape => {
+          // Calculate actual fret numbers for each string
+          const actualFrets = shape.offsets.map(off => (off === null ? -1 : rootFret + off));
+          // Determine lowest active fret to set baseFret cleanly (min 1)
+          const positiveFrets = actualFrets.filter(f => f > 0);
+          const minFret = Math.max(1, Math.min(...positiveFrets));
+
+          // Calculate root pitch class on the designated root string
+          const rootPitch = (OPEN_PITCH_CLASSES[shape.rootStringIdx] + rootFret) % 12;
+          const chordName = `${getNoteName(rootPitch)}°7`;
+
+          // Symmetrical equivalents (+3, +6, +9 semitones)
+          const eqNames = [0, 3, 6, 9].map(shift => `${getNoteName(rootPitch + shift)}°7`).join(' = ');
+          const notesSpelling = [0, 3, 6, 9].map(shift => getNoteName(rootPitch + shift)).join(' – ');
+
+          return `
+            <article class="chord-card" data-dim7-id="${shape.id}">
+              <div class="chord-card-header">
+                <div>
+                  <div class="chord-symbol" style="color: var(--amber-light);">${chordName}</div>
+                  <div class="chord-full-name">${shape.title}</div>
+                </div>
+                <span class="chord-type-badge dom7">Fret ${rootFret}</span>
+              </div>
+
+              <div class="svg-fretboard-wrap">
+                ${renderChordSVG({ frets: actualFrets, fingers: shape.fingers, baseFret: minFret })}
+              </div>
+
+              <div class="chord-meta">
+                <div class="chord-meta-row">
+                  <span class="meta-label">Notes</span>
+                  <span class="meta-val">${notesSpelling}</span>
+                </div>
+                <div class="chord-meta-row">
+                  <span class="meta-label">Enharmonic</span>
+                  <span class="meta-val" style="font-size: 0.7rem;">${eqNames}</span>
+                </div>
+              </div>
+
+              <button type="button" class="strum-btn" data-strum-dim7="${shape.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Strum ${chordName}
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        // Bind strum handlers
+        grid.querySelectorAll('[data-strum-dim7]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-strum-dim7');
+            const shape = DIM7_SHAPES.find(s => s.id === id);
+            if (!shape) return;
+            const playable = shape.offsets.map(off => (off === null ? null : Math.max(0, rootFret + off)));
+            strumFrets(playable, 0, 1.8);
+
+            const card = btn.closest('.chord-card');
+            card.classList.add('strumming');
+            setTimeout(() => card.classList.remove('strumming'), 450);
+          });
+        });
+      }
+
+      const PASSING_EXAMPLES = [
+        {
+          id: 'pass-1',
+          label: 'Ascending I → ♯I°7 → ii',
+          chords: [
+            { name: 'C',    frets: [-1, 3, 2, 0, 1, 0], isDim: false },
+            { name: 'C♯°7', frets: [-1, 4, 5, 3, 5, -1], isDim: true },
+            { name: 'Dm',   frets: [-1, -1, 0, 2, 3, 1], isDim: false }
+          ],
+          desc: 'Chromatic bass line C (3rd fret) → C♯ (4th fret) → D (5th fret) creates effortless voice-leading into the ii minor chord.'
+        },
+        {
+          id: 'pass-2',
+          label: 'Ascending V → ♯V°7 → vi',
+          chords: [
+            { name: 'G',    frets: [3, 2, 0, 0, 0, 3], isDim: false },
+            { name: 'G♯°7', frets: [4, -1, 3, 4, 3, -1], isDim: true },
+            { name: 'Am',   frets: [-1, 0, 2, 2, 1, 0], isDim: false }
+          ],
+          desc: 'Classic gospel, soul, and pop turnaround: G♯°7 acts as a rootless E7♭9 resolving directly into A minor.'
+        },
+        {
+          id: 'pass-3',
+          label: 'Ascending IV → ♯IV°7 → V (or I/5)',
+          chords: [
+            { name: 'F',    frets: [-1, -1, 3, 2, 1, 1], isDim: false },
+            { name: 'F♯°7', frets: [2, -1, 1, 2, 1, -1], isDim: true },
+            { name: 'G',    frets: [3, 2, 0, 0, 0, 3], isDim: false }
+          ],
+          desc: 'Essential blues and Beatles-style cadence: F♯°7 bridges the whole step between F and G with dramatic tension.'
+        }
+      ];
+
+      function renderPassingGuide() {
+        const grid = document.getElementById('passingGuideGrid');
+        grid.innerHTML = PASSING_EXAMPLES.map(ex => {
+          const seqHtml = ex.chords.map(c =>
+            c.isDim ? `<span class="dim-highlight">${c.name}</span>` : `<span>${c.name}</span>`
+          ).join(`<span style="color: var(--text-muted);">→</span>`);
+
+          return `
+            <article class="passing-card">
+              <div>
+                <div style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin-bottom: 0.35rem;">${ex.label}</div>
+                <div class="passing-seq">${seqHtml}</div>
+                <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.6rem;">${ex.desc}</p>
+              </div>
+              <button type="button" class="strum-btn" data-play-passing="${ex.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Hear Cadence
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-play-passing]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-play-passing');
+            const ex = PASSING_EXAMPLES.find(p => p.id === id);
+            if (!ex) return;
+
+            ex.chords.forEach((chord, idx) => {
+              setTimeout(() => {
+                const playable = chord.frets.map(f => (f < 0 ? null : f));
+                strumFrets(playable, 0, 1.25);
+              }, idx * 720);
+            });
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. Event Listeners & Scroll Spy
+         ---------------------------------------------------------------------- */
+      function escapeHTML(str) {
+        return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function bindEvents() {
+        // Sharps / Flats global toggle
+        const btnFlats = document.getElementById('btnFlats');
+        const btnSharps = document.getElementById('btnSharps');
+
+        btnFlats.addEventListener('click', () => {
+          state.useFlats = true;
+          btnFlats.classList.add('active');
+          btnSharps.classList.remove('active');
+          refreshAllViews();
+        });
+
+        btnSharps.addEventListener('click', () => {
+          state.useFlats = false;
+          btnSharps.classList.add('active');
+          btnFlats.classList.remove('active');
+          refreshAllViews();
+        });
+
+        // Section 1: Category Filter Tabs
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            state.activeCategory = tab.getAttribute('data-category');
+            renderOpenChordsLibrary();
+          });
+        });
+
+        // Section 1: Search Input
+        document.getElementById('chordSearchInput').addEventListener('input', e => {
+          state.searchQuery = e.target.value;
+          renderOpenChordsLibrary();
+        });
+
+        // Section 2: Reverse Key Lookup
+        const targetKeySelect = document.getElementById('targetKeySelect');
+        targetKeySelect.addEventListener('change', e => {
+          state.targetKeyPitch = e.target.value === '' ? null : parseInt(e.target.value, 10);
+          renderCapoMatrix();
+        });
+
+        document.getElementById('clearKeyFilterBtn').addEventListener('click', () => {
+          state.targetKeyPitch = null;
+          targetKeySelect.value = '';
+          renderCapoMatrix();
+        });
+
+        // Section 3: Progressions Live Capo Slider
+        const progSlider = document.getElementById('progCapoSlider');
+        const progReadout = document.getElementById('progCapoReadout');
+        progSlider.addEventListener('input', e => {
+          state.progCapoFret = parseInt(e.target.value, 10);
+          progReadout.textContent = state.progCapoFret === 0 ? 'Capo: Open (0)' : `Capo: Fret ${state.progCapoFret}`;
+          renderProgressions();
+        });
+
+        // Section 4: Dim7 Root Fret Slider
+        const dim7Slider = document.getElementById('dim7FretSlider');
+        const dim7Readout = document.getElementById('dim7FretReadout');
+        dim7Slider.addEventListener('input', e => {
+          state.dim7RootFret = parseInt(e.target.value, 10);
+          dim7Readout.textContent = `Root Fret: ${state.dim7RootFret}`;
+          renderDim7Explorer();
+        });
+
+        // Sticky Navbar Active Link Scroll Spy
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = Array.from(navLinks).map(link => document.querySelector(link.getAttribute('href')));
+
+        window.addEventListener('scroll', () => {
+          const scrollPos = window.scrollY + 140;
+          sections.forEach((sec, idx) => {
+            if (!sec) return;
+            if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+              navLinks.forEach(l => l.classList.remove('active'));
+              navLinks[idx].classList.add('active');
+            }
+          });
+        }, { passive: true });
+      }
+
+      function refreshAllViews() {
+        populateTargetKeyDropdown();
+        renderCapoMatrix();
+        updateCapoBanner(state.selectedCapoCol);
+        renderProgressions();
+        renderDim7Explorer();
+      }
+
+      // Initialize App
+      document.addEventListener('DOMContentLoaded', () => {
+        populateTargetKeyDropdown();
+        renderOpenChordsLibrary();
+        renderCapoMatrix();
+        renderTransitions();
+        renderProgressions();
+        renderDim7Explorer();
+        renderPassingGuide();
+        bindEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
